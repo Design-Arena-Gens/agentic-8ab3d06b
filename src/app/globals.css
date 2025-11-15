@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-bone text-ink antialiased overflow-x-hidden;
+  background-image: linear-gradient(
+      135deg,
+      rgba(255, 94, 223, 0.12),
+      transparent 45%
+    ),
+    linear-gradient(225deg, rgba(42, 247, 255, 0.12), transparent 55%),
+    linear-gradient(45deg, rgba(180, 255, 57, 0.12), transparent 65%);
+  background-attachment: fixed;
+}
+
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+.brutal-card {
+  @apply border-4 border-ink bg-bone shadow-brutal;
+}
+
+.brutal-link {
+  @apply relative inline-flex items-center gap-2 border-4 border-ink bg-neon-cyan px-5 py-2 font-display text-lg uppercase tracking-[0.2em] transition-transform duration-200 ease-out hover:-translate-y-1 hover:translate-x-1 hover:shadow-brutal;
+  text-shadow: 0 0 8px rgba(11, 13, 15, 0.3);
+}
+
+.hs-grid {
+  background-image: linear-gradient(
+      rgba(11, 13, 15, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(11, 13, 15, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
